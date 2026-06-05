@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog y Registro</title>
+</head>
+<body>
+    <header>
+        <h1>Mi Blog Personal</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Artículos</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <h2>Título del Artículo</h2>
+            <p>Este es el contenido principal del artículo del blog. Aquí se aplican etiquetas semánticas.</p>
+
+            <section id="registro">
+                <h3>Formulario de Registro</h3>
+                <form action="#" method="post">
+                    <p>
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" required minlength="3" aria-label="Ingresa tu nombre completo">
+                    </p>
+
+                    <p>
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required aria-label="Ingresa tu correo electrónico">
+                    </p>
+
+                    <p>
+                        <label for="password">Contraseña:</label>
+                        <input type="password" id="password" name="password" required minlength="8" aria-label="Ingresa una contraseña de al menos 8 caracteres">
+                    </p>
+
+                    <p>
+                        <label for="nacimiento">Fecha de nacimiento:</label>
+                        <input type="date" id="nacimiento" name="nacimiento" max="2026-06-05" required aria-label="Selecciona tu fecha de nacimiento">
+                    </p>
+
+                    <fieldset>
+                        <legend>Sexo:</legend>
+                        <input type="radio" id="sexo_m" name="sexo" value="masculino">
+                        <label for="sexo_m">Masculino</label>
+                        <input type="radio" id="sexo_f" name="sexo" value="femenino">
+                        <label for="sexo_f">Femenino</label>
+                        <input type="radio" id="sexo_o" name="sexo" value="otro">
+                        <label for="sexo_o">Otro</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Intereses:</legend>
+                        <input type="checkbox" id="int1" name="intereses" value="tecnologia">
+                        <label for="int1">Tecnología</label>
+                        <input type="checkbox" id="int2" name="intereses" value="deportes">
+                        <label for="int2">Deportes</label>
+                        <input type="checkbox" id="int3" name="intereses" value="musica">
+                        <label for="int3">Música</label>
+                    </fieldset>
+
+                    <p>
+                        <label for="pais">País:</label>
+                        <select id="pais" name="pais" required>
+                            <option value="">Selecciona un país</option>
+                            <option value="es">España</option>
+                            <option value="mx">México</option>
+                            <option value="ar">Argentina</option>
+                            <option value="co">Colombia</option>
+                        </select>
+                    </p>
+
+                    <button type="submit">Registrarse</button>
+                </form>
+            </section>
+
+            <section id="multimedia">
+                <h3>Contenido Multimedia</h3>
+                <article>
+                    <h4>Video de ejemplo</h4>
+                    <video controls width="400">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de este video.
+                    </video>
+                </article>
+                <article>
+                    <h4>Audio de ejemplo</h4>
+                    <audio controls>
+                        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                        Tu navegador no soporta la reproducción de este audio.
+                    </audio>
+                </article>
+            </section>
+        </article>
+
+        <aside>
+            <h3>Sobre el autor</h3>
+            <p>Información lateral sobre el autor o enlaces relacionados.</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mi Blog Personal. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
+

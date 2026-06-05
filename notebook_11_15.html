@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- 11 Meta tags para SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zapatillas Deportivas Pro - Máximo Rendimiento y Estilo</title>
+    <meta name="description" content="Compra las mejores zapatillas deportivas Pro. Diseñadas para el máximo rendimiento, comodidad y estilo en cada zancada. Envío gratis.">
+    <meta name="keywords" content="zapatillas, running, deporte, calzado deportivo, fitness">
+
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="Zapatillas Deportivas Pro - Máximo Rendimiento">
+    <meta property="og:description" content="Las zapatillas que revolucionarán tu forma de correr. Calidad Premium al mejor precio.">
+    <meta property="og:image" content="https://ejemplo.com/imagenes/og-zapatillas.jpg">
+    <meta property="og:url" content="https://ejemplo.com/producto/zapatillas-pro">
+    <meta property="og:type" content="product">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <!-- 13 Datos estructurados (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "Zapatillas Deportivas Pro",
+      "image": "https://ejemplo.com/imagenes/zapatillas-desktop.jpg",
+      "description": "Zapatillas de alto rendimiento para corredores profesionales.",
+      "brand": {
+        "@type": "Brand",
+        "name": "RunnersBrand"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://ejemplo.com/producto/zapatillas-pro",
+        "priceCurrency": "EUR",
+        "price": "89.99",
+        "availability": "https://schema.org/InStock"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "150"
+      }
+    }
+    </script>
+
+    <style>
+        /* Estilos para el modal y animación */
+        dialog {
+            border: none;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.3s ease-in-out;
+            display: block;
+            pointer-events: none;
+        }
+
+        dialog[open] {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        user-card {
+            display: block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Tienda Pro</h1>
+    </header>
+
+    <main>
+        <!-- 12 Imágenes responsivas -->
+        <section>
+            <h2>Producto Destacado</h2>
+            <picture>
+                <source media="(min-width: 1024px)" srcset="https://via.placeholder.com/800x400.jpg 1x, https://via.placeholder.com/1600x800.jpg 2x">
+                <source media="(min-width: 768px)" srcset="https://via.placeholder.com/600x300.jpg">
+                <img src="https://via.placeholder.com/400x200.jpg" alt="Zapatillas Deportivas Pro en diferentes escenarios" style="width:100%; height:auto;">
+            </picture>
+        </section>
+
+        <!-- 14 Custom elements -->
+        <section>
+            <h2>Nuestro Equipo</h2>
+            <user-card name="Alex García" role="Soporte Técnico" avatar="https://i.pravatar.cc/150?u=alex"></user-card>
+            <user-card name="Sofía López" role="Diseñadora" avatar="https://i.pravatar.cc/150?u=sofia"></user-card>
+        </section>
+
+        <!-- 15 Diálogo modal nativo -->
+        <section>
+            <button id="abrirModal">Ver detalles del producto</button>
+
+            <dialog id="modalProducto">
+                <h3>Detalles Técnicos</h3>
+                <p>Estas zapatillas cuentan con tecnología de amortiguación avanzada y materiales transpirables.</p>
+                <button id="cerrarModal">Cerrar</button>
+            </dialog>
+        </section>
+    </main>
+
+    <script>
+        // Definición del Web Component <user-card>
+        class UserCard extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+            }
+
+            connectedCallback() {
+                const name = this.getAttribute('name') || 'Usuario';
+                const role = this.getAttribute('role') || 'Sin rol';
+                const avatar = this.getAttribute('avatar') || 'https://via.placeholder.com/50';
+
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        .card {
+                            display: flex;
+                            align-items: center;
+                            padding: 10px;
+                            border: 1px solid #ddd;
+                            border-radius: 8px;
+                            font-family: sans-serif;
+                            background: #f9f9f9;
+                        }
+                        img {
+                            border-radius: 50%;
+                            width: 50px;
+                            height: 50px;
+                            margin-right: 15px;
+                        }
+                        .info h4 { margin: 0; }
+                        .info p { margin: 0; color: #666; font-size: 0.9em; }
+                    </style>
+                    <div class="card">
+                        <img src="${avatar}" alt="${name}">
+                        <div class="info">
+                            <h4>${name}</h4>
+                            <p>${role}</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        customElements.define('user-card', UserCard);
+
+        // Lógica del modal
+        const modal = document.getElementById('modalProducto');
+        const btnAbrir = document.getElementById('abrirModal');
+        const btnCerrar = document.getElementById('cerrarModal');
+
+        btnAbrir.addEventListener('click', () => {
+            modal.showModal();
+        });
+
+        btnCerrar.addEventListener('click', () => {
+            modal.close();
+        });
+    </script>
+</body>
+</html>
+

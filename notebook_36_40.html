@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS en el DOM (36-40)</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        section { border-bottom: 1px solid #ccc; padding: 20px 0; }
+        .completada { text-decoration: line-through; color: gray; }
+        .error { color: red; font-size: 0.8em; display: block; }
+        #contador-valor { font-size: 3rem; font-weight: bold; }
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- 36 DOM básico -->
+    <section>
+        <h2>36. DOM básico</h2>
+        <button id="btn-saludo">Saludar</button>
+        <p id="parrafo-saludo"></p>
+    </section>
+
+    <!-- 37 Contador -->
+    <section>
+        <h2>37. Contador</h2>
+        <div id="contador-valor">0</div>
+        <button id="btn-menos">-</button>
+        <button id="btn-mas">+</button>
+    </section>
+
+    <!-- 38 Array methods -->
+    <section>
+        <h2>38. Array methods</h2>
+        <p>Array original: [3, 7, 12, 18, 22, 31, 45, 60]</p>
+        <p id="resultado-array"></p>
+    </section>
+
+    <!-- 39 Lista de tareas -->
+    <section>
+        <h2>39. Lista de tareas</h2>
+        <input type="text" id="input-tarea" placeholder="Nueva tarea...">
+        <button id="btn-agregar">Agregar</button>
+        <ul id="lista-tareas"></ul>
+    </section>
+
+    <!-- 40 Validación de formulario -->
+    <section>
+        <h2>40. Validación de formulario</h2>
+        <form id="form-registro">
+            <div>
+                <label for="nombre">Nombre (min 3):</label><br>
+                <input type="text" id="nombre">
+                <span id="error-nombre" class="error"></span>
+            </div>
+            <div>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email">
+                <span id="error-email" class="error"></span>
+            </div>
+            <div>
+                <label for="password">Contraseña (min 8 + número):</label><br>
+                <input type="password" id="password">
+                <span id="error-pass" class="error"></span>
+            </div>
+            <br>
+            <button type="submit">Registrar</button>
+            <p id="mensaje-exito" style="color: green;"></p>
+        </form>
+    </section>
+
+    <script>
+        // --- 36. DOM básico ---
+        const btnSaludo = document.getElementById('btn-saludo');
+        const parrafoSaludo = document.getElementById('parrafo-saludo');
+        btnSaludo.addEventListener('click', () => {
+            parrafoSaludo.textContent = 'Hola, mundo!';
+            parrafoSaludo.style.color = 'blue';
+        });
+
+        // --- 37. Contador ---
+        let valorContador = 0;
+        const displayContador = document.getElementById('contador-valor');
+        const btnMas = document.getElementById('btn-mas');
+        const btnMenos = document.getElementById('btn-menos');
+
+        btnMas.addEventListener('click', () => {
+            valorContador++;
+            displayContador.textContent = valorContador;
+        });
+
+        btnMenos.addEventListener('click', () => {
+            if (valorContador > 0) {
+                valorContador--;
+                displayContador.textContent = valorContador;
+            }
+        });
+
+        // --- 38. Array methods ---
+        const numeros = [3, 7, 12, 18, 22, 31, 45, 60];
+        const resultadoFinal = numeros
+            .filter(n => n % 2 === 0)      // Pares: [12, 18, 22, 60]
+            .map(n => n * 2)               // Duplicar: [24, 36, 44, 120]
+            .reduce((acc, curr) => acc + curr, 0); // Sumar: 224
+
+        document.getElementById('resultado-array').textContent = `Resultado (pares -> duplicados -> suma): ${resultadoFinal}`;
+
+        // --- 39. Lista de tareas ---
+        const inputTarea = document.getElementById('input-tarea');
+        const btnAgregar = document.getElementById('btn-agregar');
+        const listaTareas = document.getElementById('lista-tareas');
+
+        btnAgregar.addEventListener('click', () => {
+            const texto = inputTarea.value.trim();
+            if (texto === '') return;
+
+            const li = document.createElement('li');
+
+            const span = document.createElement('span');
+            span.textContent = texto;
+            span.style.cursor = 'pointer';
+            span.addEventListener('click', () => {
+                span.classList.toggle('completada');
+            });
+
+            const btnEliminar = document.createElement('button');
+            btnEliminar.textContent = 'Eliminar';
+            btnEliminar.addEventListener('click', () => {
+                li.remove();
+            });
+
+            li.appendChild(span);
+            li.appendChild(btnEliminar);
+            listaTareas.appendChild(li);
+
+            inputTarea.value = '';
+        });
+
+        // --- 40. Validación de formulario ---
+        const form = document.getElementById('form-registro');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            let esValido = true;
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+
+            // Limpiar errores previos
+            document.querySelectorAll('.error').forEach(el => el.textContent = '');
+            document.getElementById('mensaje-exito').textContent = '';
+
+            // Validar nombre
+            if (nombre.length < 3) {
+                document.getElementById('error-nombre').textContent = 'El nombre debe tener al menos 3 caracteres.';
+                esValido = false;
+            }
+
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('error-email').textContent = 'Email inválido.';
+                esValido = false;
+            }
+
+            // Validar password (min 8 y un número)
+            const passRegex = /^(?=.*[0-9]).{8,}$/;
+            if (!passRegex.test(pass)) {
+                document.getElementById('error-pass').textContent = 'Mínimo 8 caracteres y al menos un número.';
+                esValido = false;
+            }
+
+            if (esValido) {
+                document.getElementById('mensaje-exito').textContent = '¡Registro exitoso (simulado)!';
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
+
